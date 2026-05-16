@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* =====================================================
+   DESIGN TOKENS
+   ===================================================== */
+@theme {
+  --color-primary: var(--primary-color);
+  --color-primary-dark: var(--primary-color);
+  --color-secondary: #0ea5e9;
+  --color-accent: #a855f7;
+  
+  /* Custom Semantic Colors */
+  --color-bg-base: var(--bg-base);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-input: var(--bg-input);
+  --color-bg-input-focus: var(--bg-input-focus);
+  --color-border-color: var(--border-color);
+  --color-border-hover: var(--border-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-sidebar-bg: var(--sidebar-bg);
+}
+
+:root {
+  --primary-color: #6366f1; /* Default Indigo */
+}
+
+/* =====================================================
+   BASE LAYER
+   ===================================================== */
+@layer base {
+
+  /* ---- DARK MODE (default) ---- */
+  :root,
+  html.dark {
+    --bg-base:       #030305;
+    --bg-card:       rgba(18,18,26,0.65);
+    --bg-card-hover: rgba(25,25,35,0.8);
+    --bg-input:      rgba(255,255,255,0.03);
+    --bg-input-focus:rgba(99,102,241,0.08);
+    --border-color:  rgba(255,255,255,0.06);
+    --border-hover:  rgba(99,102,241,0.30);
+    --text-primary:  #f8fafc;
+    --text-secondary:#94a3b8;
+    --text-muted:    #64748b;
+    --scrollbar-thumb: rgba(255,255,255,0.1);
+    --scrollbar-thumb-hover: rgba(255,255,255,0.2);
+    --sidebar-bg:    rgba(10,10,15,0.75);
+    --glow-blob-1:   rgba(99,102,241,0.15);
+    --glow-blob-2:   rgba(168,85,247,0.10);
+    --card-shadow:   0 8px 32px rgba(0,0,0,0.4);
+    --card-shadow-hover: 0 12px 48px rgba(99,102,241,0.2);
+  }
+
+  /* ---- LIGHT MODE ---- */
+  html.light {
+    --bg-base:       #f8fafc;
+    --bg-card:       rgba(255,255,255,0.8);
+    --bg-card-hover: rgba(255,255,255,1);
+    --bg-input:      rgba(0,0,0,0.04);
+    --bg-input-focus:rgba(99,102,241,0.06);
+    --border-color:  rgba(0,0,0,0.08);
+    --border-hover:  rgba(99,102,241,0.30);
+    --text-primary:  #0f172a;
+    --text-secondary:#475569;
+    --text-muted:    #94a3b8;
+    --scrollbar-thumb: rgba(0,0,0,0.15);
+    --scrollbar-thumb-hover: rgba(0,0,0,0.25);
+    --sidebar-bg:    rgba(255,255,255,0.75);
+    --glow-blob-1:   rgba(99,102,241,0.12);
+    --glow-blob-2:   rgba(168,85,247,0.08);
+    --card-shadow:   0 4px 24px rgba(0,0,0,0.06);
+    --card-shadow-hover: 0 8px 32px rgba(99,102,241,0.12);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  /* Global select styling for dark bg */
+  select option {
+    background-color: #12121a;
+    color: #f1f5f9;
+  }
+  html.light select option {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+@layer utilities {
+
+  /* Glass card — adapts to theme via CSS vars */
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Animated background blobs */
+  .animated-bg {
+    position: relative;
+    background: var(--bg-base);
+    z-index: 0;
+  }
+  .animated-bg::before,
+  .animated-bg::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    animation: pulseGlow 15s infinite alternate;
+  }
+  .animated-bg::before {
+    background: var(--glow-blob-1);
+    top: -10%; left: -10%;
+  }
+  .animated-bg::after {
+    background: var(--glow-blob-2);
+    bottom: -10%; right: -10%;
+    animation-delay: 5s;
+    animation-direction: alternate-reverse;
+  }
+
+  /* Input */
+  .themed-input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .themed-input::placeholder {
+    color: var(--text-muted);
+  }
+  .themed-input:focus {
+    background: var(--bg-input-focus);
+    border-color: rgba(99,102,241,0.5);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    outline: none;
+  }
+
+  /* Sidebar */
+  .sidebar-bg {
+    background: var(--sidebar-bg);
+    border-color: var(--border-color);
+  }
+
+  /* Theme-aware text */
+  .text-body    { color: var(--text-primary); }
+  .text-sub     { color: var(--text-secondary); }
+  .text-muted-t { color: var(--text-muted); }
+
+  /* Glows */
+  .glow-primary { box-shadow: 0 0 20px rgba(99,102,241,0.4); }
+  .glow-accent  { box-shadow: 0 0 20px rgba(168,85,247,0.4); }
+  .glow-success { box-shadow: 0 0 20px rgba(16,185,129,0.3); }
+
+  /* Text gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400;
+  }
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes pulseGlow {
+  0%   { transform: scale(1) translate(0, 0);       opacity: 0.3; }
+  50%  { transform: scale(1.2) translate(5%, 5%);   opacity: 0.5; }
+  100% { transform: scale(0.9) translate(-5%, -5%); opacity: 0.3; }
+}
+
+/* =====================================================
+   CUSTOM SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--scrollbar-thumb); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--scrollbar-thumb-hover); }
